@@ -29,7 +29,7 @@ JMH Configuration:
 # Benchmark mode: Throughput, ops/time
 ```
 
-# Results:
+# Results
 
 ```
 Benchmark                                       (cacheType)   Mode  Cnt      Score       Error  Units
