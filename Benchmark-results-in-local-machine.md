@@ -27,3 +27,18 @@ OffHeapGetPutBenchmark.readwrite:readwrite_put      RocksDB  thrpt    3    668.7
 OffHeapGetPutBenchmark.write_only                       NMA  thrpt    3  75923.035 ± 27897.470  ops/s
 OffHeapGetPutBenchmark.write_only                   RocksDB  thrpt    3   2333.363 ± 13020.652  ops/s
 ```
+
+JMH Configuration:
+
+```
+# JMH version: 1.35
+# VM version: JDK 17, OpenJDK 64-Bit Server VM, 17+35
+# VM invoker: /Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/java
+# VM options: -Xmx2G
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 10 s each
+# Measurement: 3 iterations, 10 s each
+# Timeout: 10 min per iteration
+# Threads: 8 threads, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+```
