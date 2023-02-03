@@ -57,7 +57,7 @@ OffHeapGetPutBenchmark.read_only      RocksDB  thrpt   20  115404.987 ± 1932.41
 
 Run Command:
 ```
-java -jar ./benchmarks-jmh.jar -wi 10 -i 20 -f 1 -gc true -foe true -tg 32 -jvmArgs '-Xmx4G -Drocksdb.dir=/tmp/tmpfs/rocksdb'   write_only
+java -jar ./benchmarks-jmh.jar -wi 10 -i 20 -f 1 -gc true -foe true -tg 32 -jvmArgs '-Xmx4G -Drocksdb.dir=/tmp/tmpfs/rocksdb' write_only
 ```
 
 JMH Output:
