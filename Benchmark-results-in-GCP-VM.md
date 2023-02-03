@@ -1,6 +1,6 @@
 # Setup
 
-Results in Google Cloud (GCP) VM using JDK 17. Running on n1-standard-32 VM (32 CPUs, 120GB RAM), CentOS 7.
+Results in Google Cloud (GCP) VM using JDK 17. Running on [n1-standard-32 VM](https://cloud.google.com/compute/docs/general-purpose-machines#n1_machines) (32 CPUs, 120GB RAM), CentOS 7.
 
 In the [OffHeapGetPutBenchmark](https://github.com/target/native_memory_allocator/blob/main/benchmarks/src/jmh/kotlin/com/target/nativememoryallocator/benchmarks/OffHeapGetPutBenchmark.kt) test NMA and RocksDB are populated with 50,000 byte array values of size 100KB each (5GB of data)
 
