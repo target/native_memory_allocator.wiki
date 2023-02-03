@@ -8,12 +8,6 @@ The keys are the strings "0" - "49999"
 
 In NMA tests data is not persisted on disk.
 
-Run Command:
-
-```
- ./gradlew clean jmh
-```
-
 JMH Configuration:
 
 ```
@@ -31,6 +25,12 @@ JMH Configuration:
 
 # Results
 
+Run Command:
+```
+ ./gradlew clean jmh
+```
+
+JMH Output:
 ```
 Benchmark                                       (cacheType)   Mode  Cnt      Score       Error  Units
 OffHeapGetPutBenchmark.read_only                        NMA  thrpt    3  86969.521 ± 17694.144  ops/s
