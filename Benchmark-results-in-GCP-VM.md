@@ -38,23 +38,18 @@ mount -t tmpfs -o size=10G tmpfs /tmp/tmpfs/
 
 # Results
 
+## Read-only benchmark:
+
 Run Command:
 ```
- ./gradlew clean jmh
+java -jar ./benchmarks-jmh.jar -wi 10 -i 20 -f 1 -gc true -foe true -tg 32 -jvmArgs '-Xmx4G -Drocksdb.dir=/tmp/tmpfs/rocksdb' read_only
+
 ```
 
 JMH Output:
 ```
-Benchmark                                       (cacheType)   Mode  Cnt      Score       Error  Units
-OffHeapGetPutBenchmark.read_only                        NMA  thrpt    3  86969.521 ± 17694.144  ops/s
-OffHeapGetPutBenchmark.read_only                    RocksDB  thrpt    3  28159.341 ± 25779.160  ops/s
-OffHeapGetPutBenchmark.readwrite                        NMA  thrpt    3  79762.455 ± 56811.312  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_get          NMA  thrpt    3  55136.982 ± 40042.896  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_put          NMA  thrpt    3  24625.473 ± 17296.628  ops/s
-OffHeapGetPutBenchmark.readwrite                    RocksDB  thrpt    3  26837.526 ± 43070.891  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_get      RocksDB  thrpt    3  26168.778 ± 49384.360  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_put      RocksDB  thrpt    3    668.748 ± 11287.235  ops/s
-OffHeapGetPutBenchmark.write_only                       NMA  thrpt    3  75923.035 ± 27897.470  ops/s
-OffHeapGetPutBenchmark.write_only                   RocksDB  thrpt    3   2333.363 ± 13020.652  ops/s
+Benchmark                         (cacheType)   Mode  Cnt       Score      Error  Units
+OffHeapGetPutBenchmark.read_only          NMA  thrpt   20  257757.605 ± 8839.383  ops/s
+OffHeapGetPutBenchmark.read_only      RocksDB  thrpt   20  115404.987 ± 1932.411  ops/s
 ```
 
