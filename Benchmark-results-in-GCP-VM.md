@@ -66,3 +66,15 @@ Benchmark                          (cacheType)   Mode  Cnt       Score      Erro
 OffHeapGetPutBenchmark.write_only          NMA  thrpt   20  190787.387 ± 4778.554  ops/s
 OffHeapGetPutBenchmark.write_only      RocksDB  thrpt   20    2550.137 ±  484.113  ops/s
 ```
+
+## Read and write benchmark with 32 threads (24 read threads, 8 write threads):
+
+Run Command:
+```
+java -jar ./benchmarks-jmh.jar -wi 10 -i 20 -f 1 -gc true -foe true -tg 24,8 -jvmArgs '-Xmx4G -Drocksdb.dir=/tmp/tmpfs/rocksdb'   readwrite
+```
+
+JMH Output:
+```
+
+```
