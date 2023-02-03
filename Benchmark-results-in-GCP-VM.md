@@ -38,7 +38,7 @@ mount -t tmpfs -o size=10G tmpfs /tmp/tmpfs/
 
 # Results
 
-## Read-only benchmark with 32 threads
+## 1. Read-only benchmark with 32 threads
 
 Run Command:
 ```
@@ -53,7 +53,7 @@ OffHeapGetPutBenchmark.read_only      RocksDB  thrpt   20  115404.987 ± 1932.41
 ```
 
 
-## Write-only benchmark with 32 threads
+## 2. Write-only benchmark with 32 threads
 
 Run Command:
 ```
@@ -67,7 +67,7 @@ OffHeapGetPutBenchmark.write_only          NMA  thrpt   20  190787.387 ± 4778.5
 OffHeapGetPutBenchmark.write_only      RocksDB  thrpt   20    2550.137 ±  484.113  ops/s
 ```
 
-## Read and write benchmark with 32 threads (24 read threads, 8 write threads)
+## 3. Read and write benchmark with 32 threads (24 read threads, 8 write threads)
 
 Run Command:
 ```
