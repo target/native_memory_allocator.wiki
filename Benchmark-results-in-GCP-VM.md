@@ -76,5 +76,10 @@ java -jar ./benchmarks-jmh.jar -wi 10 -i 20 -f 1 -gc true -foe true -tg 24,8 -jv
 
 JMH Output:
 ```
-
+OffHeapGetPutBenchmark.readwrite                        NMA  thrpt   20  256135.233 ±  2738.376  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_get          NMA  thrpt   20  193198.465 ±  2083.997  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_put          NMA  thrpt   20   62936.767 ±   670.154  ops/s
+OffHeapGetPutBenchmark.readwrite                    RocksDB  thrpt   20  108563.483 ± 17866.636  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_get      RocksDB  thrpt   20  107086.686 ± 17591.471  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_put      RocksDB  thrpt   20    1476.797 ±   360.969  ops/s
 ```
