@@ -29,7 +29,7 @@ JMH Configuration:
 # Benchmark mode: Throughput, ops/time
 ```
 
-For rocksdb create a 10GB tmpfs mount:
+For RocksDB create a 10GB tmpfs mount:
 
 ```
 mkdir /tmp/tmpfs
@@ -38,12 +38,11 @@ mount -t tmpfs -o size=10G tmpfs /tmp/tmpfs/
 
 # Results
 
-## Read-only benchmark:
+## Read-only benchmark with 32 threads:
 
 Run Command:
 ```
 java -jar ./benchmarks-jmh.jar -wi 10 -i 20 -f 1 -gc true -foe true -tg 32 -jvmArgs '-Xmx4G -Drocksdb.dir=/tmp/tmpfs/rocksdb' read_only
-
 ```
 
 JMH Output:
