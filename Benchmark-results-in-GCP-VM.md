@@ -1,1 +1,47 @@
-stuff
+# Setup
+
+Results in local laptop using JDK 17. Running on a 2018 MacBook Pro, 6 core Intel i7 2.2ghz, 32GB RAM, MacOS 12.6.2.
+
+In the [OffHeapGetPutBenchmark](https://github.com/target/native_memory_allocator/blob/main/benchmarks/src/jmh/kotlin/com/target/nativememoryallocator/benchmarks/OffHeapGetPutBenchmark.kt) test NMA and RocksDB are populated with 50,000 byte array values of size 100KB each (5GB of data)
+
+The keys are the strings "0" - "49999"
+
+In NMA tests data is not persisted on disk.
+
+JMH Configuration:
+
+```
+# JMH version: 1.35
+# VM version: JDK 17, OpenJDK 64-Bit Server VM, 17+35
+# VM invoker: /Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/java
+# VM options: -Xmx2G
+# Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
+# Warmup: 3 iterations, 10 s each
+# Measurement: 3 iterations, 10 s each
+# Timeout: 10 min per iteration
+# Threads: 8 threads, will synchronize iterations
+# Benchmark mode: Throughput, ops/time
+```
+
+# Results
+
+Run Command:
+```
+ ./gradlew clean jmh
+```
+
+JMH Output:
+```
+Benchmark                                       (cacheType)   Mode  Cnt      Score       Error  Units
+OffHeapGetPutBenchmark.read_only                        NMA  thrpt    3  86969.521 ± 17694.144  ops/s
+OffHeapGetPutBenchmark.read_only                    RocksDB  thrpt    3  28159.341 ± 25779.160  ops/s
+OffHeapGetPutBenchmark.readwrite                        NMA  thrpt    3  79762.455 ± 56811.312  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_get          NMA  thrpt    3  55136.982 ± 40042.896  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_put          NMA  thrpt    3  24625.473 ± 17296.628  ops/s
+OffHeapGetPutBenchmark.readwrite                    RocksDB  thrpt    3  26837.526 ± 43070.891  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_get      RocksDB  thrpt    3  26168.778 ± 49384.360  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_put      RocksDB  thrpt    3    668.748 ± 11287.235  ops/s
+OffHeapGetPutBenchmark.write_only                       NMA  thrpt    3  75923.035 ± 27897.470  ops/s
+OffHeapGetPutBenchmark.write_only                   RocksDB  thrpt    3   2333.363 ± 13020.652  ops/s
+```
+
