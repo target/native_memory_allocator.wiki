@@ -14,10 +14,10 @@ JMH Configuration:
 # JMH version: 1.35
 # VM version: JDK 17, OpenJDK 64-Bit Server VM, 17+35
 # VM invoker: /Library/Java/JavaVirtualMachines/temurin-17.jdk/Contents/Home/bin/java
-# VM options: -Xmx2G
+# VM options: -Xmx4G
 # Blackhole mode: compiler (auto-detected, use -Djmh.blackhole.autoDetect=false to disable)
-# Warmup: 3 iterations, 10 s each
-# Measurement: 3 iterations, 10 s each
+# Warmup: 5 iterations, 10 s each
+# Measurement: 5 iterations, 10 s each
 # Timeout: 10 min per iteration
 # Threads: 8 threads, will synchronize iterations
 # Benchmark mode: Throughput, ops/time
@@ -32,16 +32,16 @@ Run Command:
 
 JMH Output:
 ```
-Benchmark                                       (cacheType)   Mode  Cnt      Score       Error  Units
-OffHeapGetPutBenchmark.read_only                        NMA  thrpt    3  86969.521 ± 17694.144  ops/s
-OffHeapGetPutBenchmark.read_only                    RocksDB  thrpt    3  28159.341 ± 25779.160  ops/s
-OffHeapGetPutBenchmark.readwrite                        NMA  thrpt    3  79762.455 ± 56811.312  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_get          NMA  thrpt    3  55136.982 ± 40042.896  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_put          NMA  thrpt    3  24625.473 ± 17296.628  ops/s
-OffHeapGetPutBenchmark.readwrite                    RocksDB  thrpt    3  26837.526 ± 43070.891  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_get      RocksDB  thrpt    3  26168.778 ± 49384.360  ops/s
-OffHeapGetPutBenchmark.readwrite:readwrite_put      RocksDB  thrpt    3    668.748 ± 11287.235  ops/s
-OffHeapGetPutBenchmark.write_only                       NMA  thrpt    3  75923.035 ± 27897.470  ops/s
-OffHeapGetPutBenchmark.write_only                   RocksDB  thrpt    3   2333.363 ± 13020.652  ops/s
+Benchmark                                       (cacheType)   Mode  Cnt       Score       Error  Units
+OffHeapGetPutBenchmark.read_only                        NMA  thrpt    5  164763.899 ± 16564.266  ops/s
+OffHeapGetPutBenchmark.read_only                    RocksDB  thrpt    5   27751.798 ± 12235.363  ops/s
+OffHeapGetPutBenchmark.readwrite                        NMA  thrpt    5  154532.193 ±  2960.387  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_get          NMA  thrpt    5  127568.808 ±  2630.659  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_put          NMA  thrpt    5   26963.385 ±   773.699  ops/s
+OffHeapGetPutBenchmark.readwrite                    RocksDB  thrpt    5   25325.113 ± 13249.003  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_get      RocksDB  thrpt    5   24175.975 ± 12069.712  ops/s
+OffHeapGetPutBenchmark.readwrite:readwrite_put      RocksDB  thrpt    5    1149.138 ±  1360.342  ops/s
+OffHeapGetPutBenchmark.write_only                       NMA  thrpt    5   78695.587 ±  8341.981  ops/s
+OffHeapGetPutBenchmark.write_only                   RocksDB  thrpt    5    2390.793 ±  1106.728  ops/s
 ```
 
