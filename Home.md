@@ -1,3 +1,3 @@
 # Benchmark Results
-* [Local Laptop](https://github.com/target/native_memory_allocator/wiki/Benchmark-results-in-local-laptop)
-* [GCP VM](https://github.com/target/native_memory_allocator/wiki/Benchmark-results-in-GCP-VM)
+* [Local Laptop](Benchmark-results-in-local-laptop)
+* [GCP VM](Benchmark-results-in-GCP-VM)
